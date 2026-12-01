@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glossolalia"
+version = "1.0.0"
+description = "A local-first vocabulary learning desktop application with spaced repetition, analytics, exercises, and optional AI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "Glossolalia contributors" }]
+keywords = [
+    "spaced-repetition",
+    "vocabulary",
+    "language-learning",
+    "pyqt6",
+    "local-first",
+]
+classifiers = [
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Education",
+    "Topic :: Education :: Computer Aided Instruction (CAI)",
+]
+# Keep in sync with requirements.txt (the canonical list used by the build scripts).
+dependencies = [
+    "PyQt6==6.8.0",
+    "PyQt6-Qt6==6.8.1",
+    "requests==2.34.2",
+    "protobuf==7.36.2",
+    "orjson==3.13.0",
+    "Markdown==3.11.2",
+    "beautifulsoup4==4.15.0",
+    "psutil==7.2.2",
+    "decorator==5.3.1",
+]
+
+[project.scripts]
+glossolalia = "glossolalia.app.main:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+glossolalia = ["resources/icons/*.svg", "ai/prompts/*.md"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+# Correctness-focused rules.
+select = ["E4", "E7", "E9", "F"]

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Glossolalia
+GenericName=Vocabulary Learning
+Comment=Learn vocabulary with spaced repetition, analytics and optional AI
+Exec=/usr/bin/glossolalia %F
+Icon=glossolalia
+Terminal=false
+Categories=Education;Languages;
+Keywords=vocabulary;flashcards;language;learning;
+StartupWMClass=Glossolalia

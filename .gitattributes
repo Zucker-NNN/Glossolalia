@@ -1,0 +1,21 @@
+# Normalize text files to LF; keep Windows scripts CRLF.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.so binary
+*.pyd binary
+*.dll binary
+*.whl binary
+*.zip binary
+*.deb binary
+
+# Keep vendored code out of language statistics
+vendor/core/** linguist-vendored
+vendor/rust/** linguist-vendored
