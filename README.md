@@ -2,139 +2,136 @@
 
 # Glossolalia
 
-**本地优先的单词学习桌面应用**
+**A Local-First Desktop Vocabulary Learning App**
 
-把学习、复习、训练、分析与 AI 辅助，收进一个安静的桌面工具。
+Bring learning, review, practice, analytics, and AI assistance together in one calm desktop workspace.
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyQt6](https://img.shields.io/badge/PyQt6-6.8-41CD52?logo=qt&logoColor=white)](https://pypi.org/project/PyQt6/)
-[![Local-first](https://img.shields.io/badge/local--first-yes-4F6F52)](#设计原则)
-[![AI optional](https://img.shields.io/badge/AI-Ollama%20%7C%20DeepSeek-BE5836)](#ai-配置可选)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)](#环境要求)
+[![Local-first](https://img.shields.io/badge/local--first-yes-4F6F52)](#design-principles)
+[![AI optional](https://img.shields.io/badge/AI-Ollama%20%7C%20DeepSeek-BE5836)](#optional-ai-configuration)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)](#system-requirements)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-orange)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](#版本信息)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](#version-information)
 
-[功能](#功能) · [界面预览](#界面预览) · [架构](#架构) · [快速开始](#快速开始) · [构建与打包](#构建与打包) · [数据](#数据备份与迁移) · [AI 配置](#ai-配置可选)
+[English](README.md) · [简体中文](README_CH.md)
+
+[Features](#features) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Getting Started](#getting-started) · [Build & Packaging](#build--packaging) · [Data & Backups](#data-backup--migration) · [AI Setup](#optional-ai-configuration)
 
 </div>
 
 ---
 
-## 项目简介
+## Overview
 
-Glossolalia 是一个 **local-first（本地优先）** 的桌面单词学习应用：词库、复习记录、
-学习统计和 AI 历史都保存在用户自己的目录中，不需要账号，也不会上传到任何服务器。
+Glossolalia is a **local-first** desktop application for vocabulary learning. Your vocabulary collection, review history, learning statistics, and AI history are stored in your own data directory. No account is required, and your data is never uploaded to a server.
 
-它不是把几个通用工具拼在一起，而是围绕「背单词」这一件事设计的一体化工作台：
+Rather than combining a collection of generic tools, Glossolalia is designed as an integrated workspace centered on one goal: learning vocabulary.
 
-1. **学习闭环**：新词学习 → 间隔重复复习 → 六类练习 → 学习报告 / 薄弱词，形成可解释的循环。
-2. **词汇工作流**：词库、卡组、发音、语境、例句、练习卷、备份都在同一个应用里完成。
-3. **可选 AI**：本地 Ollama 或云端 DeepSeek，用于生成短文、例句、对话、练习和解释。
-   不配置 AI 也能完整使用复习、统计、训练和备份；AI 不会修改复习调度。
-4. **桌面质感**：纸墨配色、索引式侧栏、明暗主题、中文/英文界面、键盘优先的操作。
+1. **A complete learning loop:** Learn new words → spaced-repetition review → six types of practice → learning reports and weak-word analysis, forming an explainable learning cycle.
+2. **An integrated vocabulary workflow:** Manage vocabulary, decks, pronunciation, context, example sentences, practice exercises, and backups in one application.
+3. **Optional AI assistance:** Use local Ollama or cloud-based DeepSeek to generate passages, example sentences, dialogues, exercises, explanations, and translations. Review, analytics, practice, and backups work normally without AI. AI does not modify the review schedule.
+4. **A considered desktop experience:** A paper-and-ink color palette, index-style sidebar, light and dark themes, Chinese and English interfaces, and keyboard-first interactions.
 
-> **版本**：`1.0.0` · **运行环境**：Python 3.11+（推荐 3.13）· **平台**：Linux / macOS / Windows
+> **Version:** `1.0.0` · **Runtime:** Python 3.11+ (Python 3.13 recommended) · **Platforms:** Linux / macOS / Windows
 
-### 为什么是 Glossolalia
+### Why Glossolalia?
 
-- **为单词而生，而不是通用卡片工具**：首页、词库、学习、语境、复习、训练、报告都围绕词汇学习设计。
-- **一条完整的学习路径**：从新词到复习，再到练习、薄弱词和报告，不需要在多个应用之间搬数据。
-- **可解释的反馈**：掌握度、薄弱词分数、正确率和趋势都能追溯到具体记录。
-- **AI 是选择题，不是必答题**：本地优先、离线可用；需要时再接入本地或云端模型。
-- **数据属于你**：本地卡片集合 + 开放的 `.glossbackup` 备份，随时可以带走。
+- **Built for vocabulary, not generic flashcards:** The dashboard, vocabulary library, learning, context, review, practice, and reports are all designed around vocabulary learning.
+- **One continuous learning path:** Move from new words to review, practice, weak-word analysis, and reports without moving data between multiple applications.
+- **Explainable feedback:** Mastery, weak-word scores, accuracy, and trends can all be traced back to specific records.
+- **AI is optional, not mandatory:** The app is local-first and works offline. Connect a local or cloud model only when you need one.
+- **Your data stays yours:** Keep your local collection and take it with you at any time using the open `.glossbackup` backup format.
 
 ---
 
-## 目录
+## Table of Contents
 
-- [功能](#功能)
-- [界面预览](#界面预览)
-- [架构](#架构)
-- [项目结构](#项目结构)
-- [环境要求](#环境要求)
-- [快速开始](#快速开始)
-- [构建与打包](#构建与打包)
-- [安装（Ubuntu）](#安装ubuntu)
-- [首次使用](#首次使用)
-- [数据、备份与迁移](#数据备份与迁移)
-- [AI 配置（可选）](#ai-配置可选)
-- [键盘快捷键](#键盘快捷键)
-- [常见问题](#常见问题)
-- [许可证](#许可证)
-- [致谢](#致谢)
-- [版本信息](#版本信息)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Architecture](#architecture)
+- [Project Structure](#project-structure)
+- [System Requirements](#system-requirements)
+- [Getting Started](#getting-started)
+- [Build & Packaging](#build--packaging)
+- [Installation on Ubuntu](#installation-on-ubuntu)
+- [First-Time Use](#first-time-use)
+- [Data, Backup & Migration](#data-backup--migration)
+- [Optional AI Configuration](#optional-ai-configuration)
+- [Keyboard Shortcuts](#keyboard-shortcuts)
+- [Troubleshooting](#troubleshooting)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
+- [Version Information](#version-information)
 
 ---
 
-## 功能
+## Features
 
-| 模块 | 能力 |
+| Module | Capabilities |
 |---|---|
-| **首页** | 今日学习、待复习、连续天数、目标进度、最近学习、14 天活动曲线 |
-| **单词库** | 搜索、状态筛选、排序、分页、增删改、卡组管理（树形/重命名/合并/清理/删除）、`.apkg` 导入导出、发音入口 |
-| **学习** | 新词先看词与音标，三档自评（不认识 / 模糊 / 认识）；「模糊」展开提示；可选完整卡片与语境例句 |
-| **复习** | 间隔重复调度、显示答案、四档评分（重来 / 困难 / 良好 / 简单）、媒体播放、计时与进度 |
-| **语境** | 把最近学过的词放回例句中重读，支持发音 |
-| **训练** | 六类练习：单词选择、英文填空、中译英、词义匹配、例句理解、对话补全；本地生成，可选 AI，失败自动回退 |
-| **AI 学习** | 短文、例句、对话、练习、解释/翻译；流式输出、取消、历史、缓存、质量检查；Ollama / DeepSeek |
-| **学习报告** | 每日曲线、周/月趋势、正确率、卡组统计、掌握度、目标、可选 AI 总结 |
-| **薄弱词** | 综合遗忘次数、近期错误、逾期、练习错误与手动标记，给出可解释分数 |
-| **目标** | 每日新词/复习/时长、每周单词目标；只做提示，不强制 |
-| **数据** | 完整备份 `.glossbackup`（校验/安全恢复）、媒体、导入旧版学习数据、迁移 |
-| **体验** | 明暗主题、中文/English、键盘快捷键、空状态、分页、高 DPI、最小 860×560 可缩放窗口 |
+| **Dashboard** | Today's learning activity, due reviews, streak, goal progress, recent activity, and a 14-day activity chart |
+| **Vocabulary** | Search, status filters, sorting, pagination, full CRUD operations, deck management (tree view, rename, merge, cleanup, delete), `.apkg` import/export, and pronunciation access |
+| **Learning** | New words are introduced with the word and phonetic transcription first, followed by a three-level self-assessment (Don't know / Unsure / Know); the Unsure option reveals a hint; full cards and contextual examples are available |
+| **Review** | Spaced-repetition scheduling, answer reveal, four-level grading (Again / Hard / Good / Easy), media playback, timer, and progress tracking |
+| **Context** | Revisit recently learned words in example sentences, with pronunciation support |
+| **Practice** | Six exercise types: multiple-choice vocabulary, English fill-in-the-blank, Chinese-to-English translation, meaning matching, sentence comprehension, and dialogue completion; generated locally with optional AI and automatic fallback on failure |
+| **AI Learning** | Passages, example sentences, dialogues, exercises, explanations, and translations; streaming output, cancellation, history, caching, and quality checks; supports Ollama and DeepSeek |
+| **Learning Reports** | Daily activity charts, weekly/monthly trends, accuracy, deck statistics, mastery, goals, and optional AI summaries |
+| **Weak Words** | Explainable scores based on forgetting frequency, recent mistakes, overdue reviews, practice errors, and manual flags |
+| **Goals** | Daily new-word, review, and study-time goals, plus weekly vocabulary goals; goals provide guidance without enforcing restrictions |
+| **Data** | Full `.glossbackup` backups with validation and safe restoration, media, legacy learning-data import, and migration |
+| **Experience** | Light and dark themes, Chinese/English interface, keyboard shortcuts, empty states, pagination, high-DPI support, and a resizable window with a minimum size of 860×560 |
 
-### 设计原则
+### Design Principles
 
-- **本地优先**：默认不联网；只有显式使用 AI 时才访问所配置的服务商。
-- **AI 是辅助，不是调度器**：AI 内容只写入 AI/训练历史，不参与复习排期。
-- **可解释**：薄弱词分数、掌握度、报告数字都能追溯到具体记录。
-- **不锁数据**：本地卡片集合 + 开放的 `.glossbackup`（ZIP）格式，随时可以带走。
+- **Local-first:** No network access by default. The app only contacts a configured provider when you explicitly use an AI feature.
+- **AI assists; it does not schedule:** AI content is stored only in AI/practice history and never affects review scheduling.
+- **Explainable:** Weak-word scores, mastery levels, and report metrics can be traced to their underlying records.
+- **No data lock-in:** Your local collection and the open `.glossbackup` (ZIP) format make your data portable.
 
-### 卡片渲染
+### Card Rendering
 
-卡片模板通常按浏览器 CSS 编写，而 Qt 富文本只支持 CSS 的一个子集。Glossolalia 的卡片渲染管线会
-内联 `@import`、合并 `<style>`、删除 `display:none` 子树、把 `padding` 改写为 `margin`、
-补偿行内间距、夹紧行高、限制图片宽度，让词典类 `.apkg` 模板在桌面端也能正常排版。
+Card templates are usually written using browser CSS, while Qt rich text supports only a subset of CSS. Glossolalia's card-rendering pipeline adapts these templates for desktop display. It inlines `@import` rules, merges `<style>` blocks, removes `display:none` subtrees, rewrites `padding` as `margin`, compensates for inline spacing, clamps line heights, and limits image widths. This helps dictionary-style `.apkg` templates render correctly on desktop.
 
-![卡片修复前后](assets/screenshots/card-before-after.png)
+![Card rendering before and after](assets/screenshots/card-before-after.png)
 
 ---
 
-## 界面预览
+## Screenshots
 
-| 首页（浅色） | 学习（新词） |
+| Dashboard (Light) | Learning (New Words) |
 | :---: | :---: |
-| ![首页](assets/screenshots/dashboard-light.png) | ![学习](assets/screenshots/learn-front.png) |
-| **复习（答案面）** | **训练（选题与选词）** |
-| ![复习](assets/screenshots/review-light.png) | ![训练](assets/screenshots/training.png) |
-| **AI 学习** | **语境** |
-| ![AI 学习](assets/screenshots/ai-learning.png) | ![语境](assets/screenshots/context.png) |
+| ![Dashboard](assets/screenshots/dashboard-light.png) | ![Learning](assets/screenshots/learn-front.png) |
+| **Review (Answer Side)** | **Practice (Exercise and Word Selection)** |
+| ![Review](assets/screenshots/review-light.png) | ![Practice](assets/screenshots/training.png) |
+| **AI Learning** | **Context** |
+| ![AI Learning](assets/screenshots/ai-learning.png) | ![Context](assets/screenshots/context.png) |
 
-| 单词库 | 学习报告 |
+| Vocabulary Library | Learning Reports |
 | :---: | :---: |
-| ![单词库](assets/screenshots/vocabulary.png) | ![学习报告](assets/screenshots/reports.png) |
+| ![Vocabulary Library](assets/screenshots/vocabulary.png) | ![Learning Reports](assets/screenshots/reports.png) |
 
 <details>
-<summary>更多截图：深色主题与卡组管理</summary>
+<summary>More screenshots: Dark Theme and Deck Management</summary>
 
-| 首页（深色） | 复习（深色） |
+| Dashboard (Dark) | Review (Dark) |
 | :---: | :---: |
-| ![首页深色](assets/screenshots/dashboard-dark.png) | ![复习深色](assets/screenshots/review-dark.png) |
+| ![Dashboard Dark](assets/screenshots/dashboard-dark.png) | ![Review Dark](assets/screenshots/review-dark.png) |
 
-| 训练（深色） | AI 学习（深色） |
+| Practice (Dark) | AI Learning (Dark) |
 | :---: | :---: |
-| ![训练深色](assets/screenshots/training-dark.png) | ![AI 深色](assets/screenshots/ai-learning-dark.png) |
+| ![Practice Dark](assets/screenshots/training-dark.png) | ![AI Learning Dark](assets/screenshots/ai-learning-dark.png) |
 
-![卡组管理](assets/screenshots/deck-manager.png)
+![Deck Management](assets/screenshots/deck-manager.png)
 
 </details>
 
 ---
 
-## 架构
+## Architecture
 
-Glossolalia 采用 **UI → 服务层 → 学习内核 / 分析 / 训练 / AI** 的分层结构。
-页面不直接操作底层集合，所有业务能力都收敛在服务层，便于维护和替换。
+Glossolalia uses a layered architecture: **UI → Service Layer → Learning Core / Analytics / Practice / AI**. Pages do not access the underlying collection directly. Business logic is centralized in the service layer, making the application easier to maintain and components easier to replace.
 
 ```mermaid
 flowchart LR
@@ -150,101 +147,96 @@ flowchart LR
     TRN --> AIDB
 ```
 
-| 层 | 位置 | 职责 |
+| Layer | Location | Responsibilities |
 |---|---|---|
-| 界面 | `src/glossolalia/ui/` | 窗口、页面、控件、主题、卡片渲染、图表、PDF 导出 |
-| 应用装配 | `src/glossolalia/app/` | `AppContext` 把路径、设置、服务装配在一起；日志与入口 |
-| 服务 | `src/glossolalia/services/` | 词库、复习、统计、音频、备份、导入导出、语言识别 |
-| 统计 | `src/glossolalia/analytics/` | 掌握度、薄弱词、指标计算 |
-| 训练 | `src/glossolalia/training/` | 出题、评分、会话持久化 |
-| AI | `src/glossolalia/ai/` | 提示词、Provider、流式服务、缓存、质量检查、密钥 |
-| 学习内核 | `vendor/core/` | 间隔重复调度、卡片、模板、媒体、集合（Python + 原生桥） |
-| 可选 Rust | `vendor/rust/` | 从源码重建原生桥时使用；普通构建不需要 Rust |
+| UI | `src/glossolalia/ui/` | Window, pages, widgets, themes, card rendering, charts, and PDF export |
+| Application Assembly | `src/glossolalia/app/` | `AppContext` brings paths, settings, and services together; logging and application entry point |
+| Services | `src/glossolalia/services/` | Vocabulary, review, statistics, audio, backups, import/export, and language detection |
+| Analytics | `src/glossolalia/analytics/` | Mastery, weak-word analysis, and metric calculations |
+| Practice | `src/glossolalia/training/` | Exercise generation, grading, and session persistence |
+| AI | `src/glossolalia/ai/` | Prompts, providers, streaming services, caching, quality checks, and secrets |
+| Learning Core | `vendor/core/` | Spaced-repetition scheduling, cards, templates, media, and collection (Python + native bridge) |
+| Optional Rust | `vendor/rust/` | Used when rebuilding the native bridge from source; Rust is not required for a standard build |
 
-技术要点：
+### Technical Notes
 
-- **调度**：内置间隔重复引擎负责队列、到期与复习历史；四档评分映射到
-  Again / Hard / Good / Easy，学习与复习共享同一套进度。
-- **卡片渲染**：`ui/card_render.py` 负责归一化模板；`ui/card_view.py` 负责高度自适应、
-  关闭内部滚动条和图片重采样。
-- **AI**：Provider 只负责传输；提示词、重试、缓存、质量检查、错误映射都在
-  `ai/service.py`。生成在后台线程执行，UI 不阻塞。
-- **安全**：DeepSeek Key 优先放系统 keyring，否则写 `secrets.json`（`0600`）；
-  Key 不进日志、不进备份。`@import` 只允许媒体目录内的相对路径。
+- **Scheduling:** The built-in spaced-repetition engine manages queues, due dates, and review history. The four ratings map to Again / Hard / Good / Easy. Learning and review share the same progress state.
+- **Card rendering:** `ui/card_render.py` normalizes templates. `ui/card_view.py` handles adaptive height, disables internal scrollbars, and resamples images.
+- **AI:** Providers handle transport only. Prompts, retries, caching, quality checks, and error mapping are implemented in `ai/service.py`. Generation runs in background threads so the UI remains responsive.
+- **Security:** DeepSeek keys are stored in the system keyring when available; otherwise, they are stored in `secrets.json` with `0600` permissions. Keys are never written to logs or backups. `@import` is restricted to relative paths within the media directory.
 
 ---
 
-## 项目结构
+## Project Structure
 
 ```text
 Glossolalia/
-├── src/glossolalia/              # 应用源码（src layout）
-│   ├── app/                      # 入口、AppContext、日志
-│   ├── ui/                       # 页面、控件、主题、卡片渲染、图表、PDF
+├── src/glossolalia/              # Application source (src layout)
+│   ├── app/                      # Entry point, AppContext, logging
+│   ├── ui/                       # Pages, widgets, themes, card rendering, charts, PDF
 │   │   ├── pages/                # dashboard/learn/review/vocabulary/context/
 │   │   │                         # training/ai_learning/reports/settings
-│   │   ├── dialogs/              # 卡组管理、练习卷导出
-│   │   └── ai/                   # 后台生成 worker
-│   ├── services/                 # 词库、复习、统计、音频、备份、导入导出
-│   ├── analytics/                # 掌握度、薄弱词、指标
-│   ├── training/                 # 出题、评分、存储
-│   ├── ai/                       # Provider、提示词、缓存、质量检查、密钥
-│   ├── config/                   # 设置与 i18n
-│   ├── data/                     # 数据目录解析
-│   └── resources/                # 图标、SVG
+│   │   ├── dialogs/              # Deck management, practice-sheet export
+│   │   └── ai/                   # Background generation workers
+│   ├── services/                 # Vocabulary, review, statistics, audio, backup, import/export
+│   ├── analytics/                # Mastery, weak words, metrics
+│   ├── training/                 # Exercise generation, grading, storage
+│   ├── ai/                       # Providers, prompts, cache, quality checks, secrets
+│   ├── config/                   # Settings and i18n
+│   ├── data/                     # Data-directory resolution
+│   └── resources/                # Icons and SVG assets
 ├── vendor/
-│   ├── core/                     # 内置学习内核（调度 + 卡片 + 媒体 + 原生桥）
-│   └── rust/                     # 可选：重建原生桥的 Rust workspace
-├── scripts/                      # run.sh、build_linux.py、build_macos.py、entry.py
-├── packaging/                    # Linux .desktop/icon、Windows PyInstaller/Inno Setup
-├── assets/screenshots/           # README 截图
-├── build.sh / build.bat          # 一键构建入口（Linux/macOS / Windows）
-├── pyproject.toml                # 项目元数据、依赖、ruff 配置
-├── requirements.txt              # 运行时依赖
-├── requirements-build.txt        # 打包依赖（PyInstaller）
-├── Makefile                      # 开发快捷命令（Linux/macOS）
+│   ├── core/                     # Built-in learning core (scheduling + cards + media + native bridge)
+│   └── rust/                     # Optional Rust workspace for rebuilding the native bridge
+├── scripts/                      # run.sh, build_linux.py, build_macos.py, entry.py
+├── packaging/                    # Linux .desktop/icons, Windows PyInstaller/Inno Setup
+├── assets/screenshots/           # README screenshots
+├── build.sh / build.bat          # One-command build entry points (Linux/macOS / Windows)
+├── pyproject.toml                # Project metadata, dependencies, Ruff configuration
+├── requirements.txt              # Runtime dependencies
+├── requirements-build.txt        # Packaging dependencies (PyInstaller)
+├── Makefile                      # Development shortcuts (Linux/macOS)
 └── README.md
 ```
 
-`vendor/core/` 内含预编译的 Linux x86_64 原生桥；没有 Rust 工具链时也能直接构建应用。
-需要从源码重建时使用 `scripts/build_linux.py --rebuild-core`（需要 Rust 1.80+ 与 `protoc`）。
+`vendor/core/` includes a precompiled Linux x86_64 native bridge, so you can build the application without a Rust toolchain. To rebuild it from source, use `scripts/build_linux.py --rebuild-core` (requires Rust 1.80+ and `protoc`).
 
 ---
 
-## 环境要求
+## System Requirements
 
-| 平台 | 运行 | 构建 |
+| Platform | Runtime | Build |
 |---|---|---|
-| **Linux** | Python 3.11+，Qt 6 运行库（`libxcb-cursor0` 等） | 额外需要 `dpkg-deb`（Ubuntu：`sudo apt install dpkg-dev`） |
-| **macOS** | Python 3.11+ | Xcode Command Line Tools；产物为 `.app` zip |
-| **Windows** | Python 3.11+ | Python 3.13 x64、Rust MSVC、`protoc`、可选 Inno Setup 6 |
+| **Linux** | Python 3.11+, Qt 6 runtime libraries (such as `libxcb-cursor0`) | `dpkg-deb` is also required (on Ubuntu: `sudo apt install dpkg-dev`) |
+| **macOS** | Python 3.11+ | Xcode Command Line Tools; produces an `.app` ZIP archive |
+| **Windows** | Python 3.11+ | Python 3.13 x64, Rust MSVC, `protoc`, and optionally Inno Setup 6 |
 
-- 仅构建/运行应用：**不需要** Node.js、Yarn、Qt 开发包或 Rust。
-- 重建原生桥：Rust 1.80+、Cargo、`protoc`。
-- 磁盘：依赖 + 打包中间文件约 1.5 GB。
+- To build or run the application, you **do not need** Node.js, Yarn, Qt development packages, or Rust.
+- To rebuild the native bridge: Rust 1.80+, Cargo, and `protoc` are required.
+- Disk space: approximately 1.5 GB for dependencies and intermediate build files.
 
 ---
 
-## 快速开始
+## Getting Started
 
-### 方式一：一键脚本（推荐）
+### Option 1: One-Command Script (Recommended)
 
-在仓库根目录执行：
+Run the following commands from the repository root:
 
 ```bash
-# Linux / macOS：创建 .venv、安装依赖、打包
+# Linux / macOS: create .venv, install dependencies, and build
 ./build.sh
 
-# 或只从源码运行（已有 .venv 时）
+# Or run from source only (when .venv already exists)
 ./scripts/run.sh
 ```
 
 ```bat
-:: Windows：检查 Python 3.13 / Rust / protoc 后打包
+:: Windows: check for Python 3.13 / Rust / protoc, then build
 build.bat
 ```
 
-### 方式二：手动安装依赖并运行
+### Option 2: Install Dependencies and Run Manually
 
 ```bash
 python3 -m venv .venv
@@ -255,45 +247,45 @@ pip install -r requirements.txt
 ./scripts/run.sh
 ```
 
-### 方式三：Makefile（Linux/macOS）
+### Option 3: Makefile (Linux/macOS)
 
 ```bash
-make install      # 创建 .venv 并安装运行时依赖
-make run          # 从源码启动
-make build        # 调用 ./build.sh
-make clean        # 清理构建输出
-make help         # 查看全部命令
+make install      # Create .venv and install runtime dependencies
+make run          # Launch from source
+make build        # Invoke ./build.sh
+make clean        # Remove build outputs
+make help         # Show all available commands
 ```
 
-首次启动会在数据目录创建集合与配置。可指定其他数据目录：
+On first launch, the application creates the collection and configuration in the data directory. You can specify a different data directory:
 
 ```bash
 GLOSSOLALIA_BASE=/path/to/data ./scripts/run.sh
-# 或
+# or
 ./scripts/run.sh --base /path/to/data
 ```
 
 ---
 
-## 构建与打包
+## Build & Packaging
 
-### 一键构建
+### One-Command Build
 
-| 平台 | 命令 | 产物 |
+| Platform | Command | Output |
 |---|---|---|
-| Ubuntu / Debian | `./build.sh` | `dist/glossolalia_1.0.0_amd64.deb`、`dist/Glossolalia/` |
-| macOS | `./build.sh` | `dist/Glossolalia-1.0.0-macos.zip`（含 `.app`） |
-| Windows | `build.bat` | `dist/Glossolalia-Portable-1.0.0.zip`、`dist/Glossolalia-Setup-1.0.0.exe`（需 Inno Setup 6） |
+| Ubuntu / Debian | `./build.sh` | `dist/glossolalia_1.0.0_amd64.deb`, `dist/Glossolalia/` |
+| macOS | `./build.sh` | `dist/Glossolalia-1.0.0-macos.zip` (contains the `.app`) |
+| Windows | `build.bat` | `dist/Glossolalia-Portable-1.0.0.zip`, `dist/Glossolalia-Setup-1.0.0.exe` (requires Inno Setup 6) |
 
-脚本行为：
+### Build Script Behavior
 
-- 自动定位项目根目录，创建或复用 `.venv`，安装 `requirements.txt` + `requirements-build.txt`。
-- 依赖未变化且可导入时跳过 pip；`./build.sh --skip-deps` 用于离线或已手工装好依赖的环境。
-- `PYTHON=/path/to/python3.13 ./build.sh` 可指定解释器；`./build.sh --help` 查看帮助。
-- 只清理/重建构建输出，**不会删除用户数据**。
-- 构建结束会做一次启动检查；Linux 还会生成 `.deb`、`build-info.json` 与 `SHA256SUMS`。
+- Automatically locates the project root, creates or reuses `.venv`, and installs `requirements.txt` plus `requirements-build.txt`.
+- Skips pip installation when dependencies have not changed and can be imported successfully. Use `./build.sh --skip-deps` for offline environments or when dependencies have already been installed manually.
+- Set `PYTHON=/path/to/python3.13 ./build.sh` to select a Python interpreter. Run `./build.sh --help` for usage information.
+- Cleans or rebuilds build outputs only; **user data is never deleted**.
+- Performs a launch check after building. On Linux, it also generates a `.deb` package, `build-info.json`, and `SHA256SUMS`.
 
-### 手动构建 Linux
+### Manual Linux Build
 
 ```bash
 sudo apt update
@@ -308,16 +300,16 @@ pip install -r requirements.txt -r requirements-build.txt
 python scripts/build_linux.py
 ```
 
-产物：
+Build artifacts:
 
 ```text
-dist/Glossolalia/                    # 自包含程序目录
-dist/glossolalia_1.0.0_amd64.deb     # Ubuntu 安装包
-dist/build-info.json                 # 构建号、UTC 时间、源码摘要
-dist/SHA256SUMS                      # 校验和
+dist/Glossolalia/                    # Self-contained application directory
+dist/glossolalia_1.0.0_amd64.deb     # Ubuntu package
+dist/build-info.json                 # Build number, UTC timestamp, source summary
+dist/SHA256SUMS                      # Checksums
 ```
 
-如果发行版没有 Python 3.13，可用 `uv`：
+If your distribution does not provide Python 3.13, you can use `uv`:
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -327,161 +319,144 @@ uv venv --seed --python 3.13 .venv
 pip install -r requirements.txt -r requirements-build.txt
 ```
 
-### 平台说明
+### Platform Notes
 
-- **macOS**：`./build.sh` 会自动选择 `scripts/build_macos.py`，生成 `.app` zip。
-  需要 macOS + Xcode Command Line Tools；签名/公证请在打包后用 `codesign` / `notarytool` 处理。
-- **Windows**：`build.bat` 是入口，实际调用 `packaging/windows/build_windows.ps1`。
-  需要 Windows 10/11 x64、Python 3.13 x64、Visual Studio 2022 Build Tools（C++）、
-  Rust MSVC、`protoc`（可加入 PATH 或设置 `PROTOC`）、可选 Inno Setup 6。
-  Windows 包在 Windows 原生环境构建，不能使用 Linux 产物。
+- **macOS:** `./build.sh` automatically selects `scripts/build_macos.py` and creates an `.app` ZIP archive. macOS and Xcode Command Line Tools are required. Handle signing and notarization after packaging with `codesign` / `notarytool`.
+- **Windows:** `build.bat` is the entry point and invokes `packaging/windows/build_windows.ps1`. Requirements: Windows 10/11 x64, Python 3.13 x64, Visual Studio 2022 Build Tools (C++), Rust MSVC, and `protoc` (add it to `PATH` or set `PROTOC`). Inno Setup 6 is optional. Windows packages must be built in a native Windows environment; Linux build artifacts cannot be used.
 
 ---
 
-## 安装（Ubuntu）
+## Installation on Ubuntu
 
 ```bash
 sudo apt install ./dist/glossolalia_1.0.0_amd64.deb
 glossolalia
 ```
 
-| 项目 | 位置 |
+| Item | Location |
 |---|---|
-| 安装目录 | `/opt/glossolalia` |
-| 启动器 | `/usr/bin/glossolalia` |
-| 应用菜单 | **Glossolalia** |
-| 数据目录 | `~/.local/share/Glossolalia` |
+| Installation directory | `/opt/glossolalia` |
+| Launcher | `/usr/bin/glossolalia` |
+| Application menu | **Glossolalia** |
+| Data directory | `~/.local/share/Glossolalia` |
 
-升级：`sudo apt install ./glossolalia_<新版本>_amd64.deb`（程序文件替换，数据保留）。
-卸载：`sudo apt remove glossolalia`（默认**不删除**数据目录；彻底删除见
-[数据、备份与迁移](#数据备份与迁移)）。
+Upgrade: `sudo apt install ./glossolalia_<new-version>_amd64.deb` (replaces application files and preserves data).
 
-Windows 构建产物：运行 `Glossolalia-Setup-*.exe` 或解压便携 ZIP；默认安装到
-`%LOCALAPPDATA%\Programs\Glossolalia`，数据在 `%APPDATA%\Glossolalia`，卸载默认保留数据。
+Uninstall: `sudo apt remove glossolalia` (the data directory is **not deleted** by default; see [Data, Backup & Migration](#data-backup--migration) for complete removal).
 
----
-
-## 首次使用
-
-1. 打开「单词库」→「添加单词」，填写 Word 与 Meaning；也可以「导入 .apkg」。
-2. 打开「学习」处理新词：先看词与音标，按 `1` 不认识、`2` 模糊（展开提示）、`3` 认识。
-3. 打开「复习」，按 `Space` 显示答案，按 `1`–`4` 评分。
-4. 在「学习报告」查看真实统计；在「设置 → 备份与恢复」创建第一份备份。
-
-> 建议先创建一份完整备份，再导入大型 `.apkg` 或调整卡组。
+For Windows builds, run `Glossolalia-Setup-*.exe` or extract the portable ZIP. The default installation directory is `%LOCALAPPDATA%\Programs\Glossolalia`, and data is stored in `%APPDATA%\Glossolalia`. Uninstalling preserves user data by default.
 
 ---
 
-## 数据、备份与迁移
+## First-Time Use
 
-所有数据都在用户目录下，应用不会读取其他应用的数据。
+1. Open **Vocabulary → Add Word** and enter the Word and Meaning. You can also use **Import .apkg**.
+2. Open **Learning** to process new words. First view the word and its phonetic transcription, then press `1` for Don't Know, `2` for Unsure (to reveal a hint), or `3` for Know.
+3. Open **Review**, press `Space` to reveal the answer, and use `1`–`4` to rate your recall.
+4. Check your actual learning statistics in **Learning Reports**. Then create your first backup under **Settings → Backup & Restore**.
 
-| 内容 | 路径（Linux / macOS） | 路径（Windows） |
+> We recommend creating a full backup before importing a large `.apkg` file or making major changes to your decks.
+
+---
+
+## Data, Backup & Migration
+
+All data is stored in your user directory. The application does not read data belonging to other applications.
+
+| Data | Path (Linux / macOS) | Path (Windows) |
 |---|---|---|
-| 数据根目录 | `~/.local/share/Glossolalia` | `%APPDATA%\Glossolalia` |
-| 学习数据库 | `<根>/data/`（SQLite 集合） | 同左 |
-| 媒体 | `<根>/data/collection.media/` | 同左 |
-| AI/训练历史 | `<根>/data/glossolalia_ai.db` | 同左 |
-| 设置 | `<根>/config.json` | 同左 |
-| 日志 | `<根>/logs/glossolalia.log` | 同左 |
-| 备份 | `<根>/backups/*.glossbackup` | 同左 |
-| DeepSeek Key 回退 | `<根>/secrets.json`（`0600`） | 同左 |
+| Data root | `~/.local/share/Glossolalia` | `%APPDATA%\Glossolalia` |
+| Learning database | `<root>/data/` (SQLite collection) | Same as left |
+| Media | `<root>/data/collection.media/` | Same as left |
+| AI / practice history | `<root>/data/glossolalia_ai.db` | Same as left |
+| Settings | `<root>/config.json` | Same as left |
+| Logs | `<root>/logs/glossolalia.log` | Same as left |
+| Backups | `<root>/backups/*.glossbackup` | Same as left |
+| DeepSeek key fallback | `<root>/secrets.json` (`0600`) | Same as left |
 
-- **完整备份**：设置 → 备份与恢复 → 创建完整备份。包含集合、媒体、配置、AI/训练数据，
-  **不包含 API Key**；恢复前会自动创建 `pre-restore` 安全备份。
-- **恢复**：选中备份 → 恢复。旧数据移入 `backups/pre-restore-*`，不会直接删除。
-- **迁移**：复制 `.glossbackup` 到新机器 → 安装同版本或更新版本 → 恢复 → 重新输入 AI Key。
-- **`.apkg` 不是完整备份**：它只用于卡片/媒体交换，不包含设置、AI 历史和训练记录。
-- 也可用 `GLOSSOLALIA_BASE` 环境变量或 `--base` 指定其他数据目录。
-
----
-
-## AI 配置（可选）
-
-AI 完全可选。不配置时，复习、统计、训练、备份都正常工作；配置后，「AI 学习」与
-“使用 AI 生成训练题”才会启用。
-
-### Ollama（本地，推荐）
-
-1. 安装 Ollama：<https://ollama.com/download>
-2. 启动：`ollama serve`（Windows 安装版通常自动运行）
-3. 下载模型：`ollama pull qwen2.5:7b`
-4. 应用：**设置 → AI 设置** → 服务商 **Ollama** → 地址 `http://127.0.0.1:11434`
-   → 获取模型 → 选择 → 测试连接 → 保存。
-5. 在「AI 学习」生成短文 / 例句 / 对话 / 练习 / 解释。
-
-建议 ≥7B 指令模型；0.5B 仅适合检查服务是否可用。
-
-### DeepSeek（云端，付费）
-
-1. 在 <https://platform.deepseek.com/> 创建 API Key。
-2. 应用：**设置 → AI 设置** → 服务商 **DeepSeek** → Base URL `https://api.deepseek.com/v1`
-   → 模型 `deepseek-chat` → 粘贴 Key → 测试连接 → 保存。
-3. Key 优先存入系统 keyring；无 keyring 时存 `secrets.json`（`0600`），
-   不写入日志或备份。
+- **Full backup:** Go to Settings → Backup & Restore → Create Full Backup. It includes the collection, media, configuration, and AI/practice data, but **does not include API keys**. A `pre-restore` safety backup is created automatically before restoration.
+- **Restore:** Select a backup and choose Restore. Previous data is moved to `backups/pre-restore-*` rather than being deleted directly.
+- **Migration:** Copy the `.glossbackup` file to the new machine → install the same or a newer application version → restore the backup → re-enter your AI key.
+- **An `.apkg` file is not a full backup:** It is intended for exchanging cards and media only. It does not include settings, AI history, or practice records.
+- You can also use the `GLOSSOLALIA_BASE` environment variable or the `--base` argument to specify a different data directory.
 
 ---
 
-## 键盘快捷键
+## Optional AI Configuration
 
-| 快捷键 | 动作 |
+AI is entirely optional. Review, analytics, practice, and backups work normally without it. Once configured, **AI Learning** and **Generate Practice Questions with AI** become available.
+
+### Ollama (Local, Recommended)
+
+1. Install Ollama: <https://ollama.com/download>
+2. Start it with `ollama serve` (the Windows installer usually starts it automatically).
+3. Download a model: `ollama pull qwen2.5:7b`
+4. In the application, go to **Settings → AI Settings** → select **Ollama** as the provider → set the address to `http://127.0.0.1:11434` → fetch available models → select a model → test the connection → save.
+5. Open **AI Learning** to generate passages, example sentences, dialogues, exercises, and explanations.
+
+A model with at least 7B parameters and instruction tuning is recommended. A 0.5B model is suitable only for checking whether the service is available.
+
+### DeepSeek (Cloud, Paid)
+
+1. Create an API key at <https://platform.deepseek.com/>.
+2. In the application, go to **Settings → AI Settings** → select **DeepSeek** as the provider → set the Base URL to `https://api.deepseek.com/v1` → set the model to `deepseek-chat` → paste your key → test the connection → save.
+3. The key is stored in the system keyring when available. Otherwise, it is stored in `secrets.json` with `0600` permissions. It is never written to logs or backups.
+
+---
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
 |---|---|
-| `Ctrl+1` … `Ctrl+9` | 首页 / 学习 / 复习 / 单词库 / 语境 / 训练 / AI 学习 / 学习报告 / 设置 |
-| `Ctrl+R` | 刷新当前页 |
-| `Space` / `Enter` | 复习：显示答案；训练：提交 / 下一题 |
-| `1`–`4` | 复习评分：重来 / 困难 / 良好 / 简单 |
-| `1` / `2` / `3` | 学习：不认识 / 模糊（提示）/ 认识 |
-| `Space` | 学习：播放当前单词发音 |
+| `Ctrl+1` … `Ctrl+9` | Dashboard / Learning / Review / Vocabulary / Context / Practice / AI Learning / Learning Reports / Settings |
+| `Ctrl+R` | Refresh the current page |
+| `Space` / `Enter` | Review: reveal the answer; Practice: submit / next question |
+| `1`–`4` | Review ratings: Again / Hard / Good / Easy |
+| `1` / `2` / `3` | Learning: Don't Know / Unsure (hint) / Know |
+| `Space` | Learning: play the pronunciation of the current word |
 
 ---
 
-## 常见问题
+## Troubleshooting
 
-| 现象 | 处理 |
+| Symptom | Resolution |
 |---|---|
-| `glossolalia: command not found` | 确认 `.deb` 安装完成，或从源码 `./scripts/run.sh` |
-| `./build.sh: Permission denied` | `chmod +x build.sh` |
-| 找不到 Python 3.11+ | 安装 Python 3.13，或 `PYTHON=/path/to/python3.13 ./build.sh` |
-| `pip install` 网络失败 | 配置 PyPI 代理/镜像；或预装依赖后 `./build.sh --skip-deps` |
-| Qt 报 `libxcb-cursor0` 缺失 | `sudo apt install libxcb-cursor0` |
-| Qt 插件 xcb 加载失败 | 安装 `libxcb-cursor0 libxkbcommon-x11-0`；`QT_DEBUG_PLUGINS=1 glossolalia` 查看 |
-| 启动无窗口 | 查看 `~/.local/share/Glossolalia/logs/glossolalia.log`；尝试 `QT_QPA_PLATFORM=xcb` |
-| 中文显示为方块 | `sudo apt install fonts-noto-cjk && fc-cache -fv` |
-| Ollama 连接失败 | `ollama serve`；`curl http://127.0.0.1:11434/api/tags` |
-| DeepSeek 401 / 402 / 429 | Key 错误或过期 / 余额不足 / 限流；重新配置或稍后重试 |
-| `.apkg` 导入失败 | 重新导出该卡片包；检查磁盘空间；先备份 |
-| 卸载后数据还在 | 这是设计；需要时手动删除数据目录（先备份） |
+| `glossolalia: command not found` | Make sure the `.deb` package was installed, or launch from source with `./scripts/run.sh` |
+| `./build.sh: Permission denied` | Run `chmod +x build.sh` |
+| Python 3.11+ not found | Install Python 3.13, or run `PYTHON=/path/to/python3.13 ./build.sh` |
+| Network failure during `pip install` | Configure a PyPI proxy/mirror, or install dependencies in advance and use `./build.sh --skip-deps` |
+| Qt reports missing `libxcb-cursor0` | Run `sudo apt install libxcb-cursor0` |
+| Qt's xcb plugin fails to load | Install `libxcb-cursor0 libxkbcommon-x11-0`; run `QT_DEBUG_PLUGINS=1 glossolalia` for diagnostics |
+| Application starts with no window | Check `~/.local/share/Glossolalia/logs/glossolalia.log`; try `QT_QPA_PLATFORM=xcb` |
+| Chinese characters appear as boxes | Run `sudo apt install fonts-noto-cjk && fc-cache -fv` |
+| Cannot connect to Ollama | Run `ollama serve`; check with `curl http://127.0.0.1:11434/api/tags` |
+| DeepSeek returns 401 / 402 / 429 | The key may be invalid or expired / the balance may be insufficient / the request may be rate-limited. Reconfigure or try again later. |
+| `.apkg` import fails | Export the deck again, check available disk space, and create a backup first |
+| Data remains after uninstall | This is intentional. Manually delete the data directory if needed (back it up first). |
 
-日志：`~/.local/share/Glossolalia/logs/glossolalia.log`
-（Windows：`%APPDATA%\Glossolalia\logs\glossolalia.log`）。日志不记录 API Key。
-
----
-
-## 许可证
-
-本项目以 **GNU Affero General Public License v3.0 or later（AGPL-3.0-or-later）**
-发布。完整文本见 [LICENSE](LICENSE)。
-
-- 修改与分发时请遵守 AGPL 的源码提供义务。
-- `vendor/core/` 与 `vendor/rust/` 来自上游开源项目，按其原始许可以
-  AGPL-3.0-or-later 发布；附加说明见 [vendor/core/LICENSE](vendor/core/LICENSE)。
-- PyQt6 / Qt 以 GPL-3.0（或商业许可）分发；本项目不捆绑 Qt 二进制，
-  由依赖安装或打包过程引入。
+Log file: `~/.local/share/Glossolalia/logs/glossolalia.log` (Windows: `%APPDATA%\Glossolalia\logs\glossolalia.log`). API keys are not recorded in logs.
 
 ---
 
-## 致谢
+## License
 
-- [Qt / PyQt6](https://www.riverbankcomputing.com/software/pyqt/) — 跨平台桌面 UI。
-- [Ollama](https://ollama.com/) 与 [DeepSeek](https://www.deepseek.com/) — 可选 AI 服务。
-- 内置学习内核与原生桥的上游开源贡献者。
-- 所有为词库和反馈提供帮助的使用者。
+This project is released under the **GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)**. See [LICENSE](LICENSE) for the full license text.
+
+- When modifying or distributing this project, comply with the AGPL source-code disclosure requirements.
+- `vendor/core/` and `vendor/rust/` originate from upstream open-source projects and are distributed under their original licenses, identified here as AGPL-3.0-or-later. Additional information is available in [vendor/core/LICENSE](vendor/core/LICENSE).
+- PyQt6 / Qt is distributed under GPL-3.0 (or a commercial license). This project does not bundle Qt binaries; they are introduced through dependency installation or the packaging process.
 
 ---
 
-## 版本信息
+## Acknowledgements
 
-- 应用版本：`src/glossolalia/__init__.py` 中的 `APP_VERSION`（当前 `1.0.0`）。
-- 构建时由 `scripts/build_linux.py` 生成 `src/glossolalia/_buildinfo.py`：
-  构建号、UTC 时间、源码 SHA-256、Git commit（如果可用）。
-- 打包后可查看 `dist/build-info.json`，或运行 `glossolalia --version`。
+- [Qt / PyQt6](https://www.riverbankcomputing.com/software/pyqt/) — Cross-platform desktop UI.
+- [Ollama](https://ollama.com/) and [DeepSeek](https://www.deepseek.com/) — Optional AI services.
+- The upstream open-source contributors behind the bundled learning core and native bridge.
+- Everyone who has contributed vocabulary decks and feedback.
+
+---
+
+## Version Information
+
+- Application version: `APP_VERSION` in `src/glossolalia/__init__.py` (currently `1.0.0`).
